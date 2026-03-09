@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BMSCE Course Comparison – 3 Degrees</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6fa;
+      color: #1a1a2e;
+      padding: 32px 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      color: #1a1a2e;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    /* ── header cards ── */
+    .degree-header {
+      display: grid;
+      grid-template-columns: 160px repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .degree-header .corner { /* empty top-left */ }
+
+    .deg-card {
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .deg-card h2 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .deg-card p  { font-size: 0.75rem; opacity: 0.9; }
+
+    .col-aiml  { background: #4361ee; }
+    .col-ai160 { background: #7209b7; }
+    .col-ds    { background: #0077b6; }
+
+    /* ── semester accordion ── */
+    .sem-block { margin-bottom: 10px; }
+
+    .sem-header {
+      display: grid;
+      grid-template-columns: 160px repeat(3, 1fr);
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sem-label {
+      background: #1a1a2e;
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .sem-summary {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+    .sem-summary:hover { filter: brightness(0.93); }
+
+    .sem-summary.col-aiml  { background: #dce8ff; border-left: 4px solid #4361ee; }
+    .sem-summary.col-ai160 { background: #f0deff; border-left: 4px solid #7209b7; }
+    .sem-summary.col-ds    { background: #d0efff; border-left: 4px solid #0077b6; }
+
+    .course-count {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* ── expanded detail rows ── */
+    .sem-detail {
+      display: none;
+      grid-template-columns: 160px repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sem-detail.open { display: grid; }
+
+    .spacer { /* empty first column */ }
+
+    .course-list {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+    }
+
+    .course-list.col-aiml  { background: #f0f4ff; border-left: 4px solid #4361ee; }
+    .course-list.col-ai160 { background: #faf0ff; border-left: 4px solid #7209b7; }
+    .course-list.col-ds    { background: #eaf7ff; border-left: 4px solid #0077b6; }
+
+    .course-list ul { list-style: none; padding: 0; }
+
+    .course-list ul li {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      line-height: 1.35;
+    }
+
+    .course-list ul li:last-child { border-bottom: none; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .tag-pc  { background: #d1fae5; color: #065f46; }
+    .tag-bs  { background: #fef3c7; color: #92400e; }
+    .tag-es  { background: #dbeafe; color: #1e40af; }
+    .tag-ae  { background: #ede9fe; color: #4c1d95; }
+    .tag-pe  { background: #fee2e2; color: #991b1b; }
+    .tag-oe  { background: #e5e7eb; color: #374151; }
+    .tag-pw  { background: #fce7f3; color: #9d174d; }
+    .tag-hs  { background: #d1fae5; color: #065f46; }
+    .tag-int { background: #fff3cd; color: #664d03; }
+
+    /* ── summary differences table ── */
+    .diff-section { margin-top: 40px; }
+
+    .diff-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: #1a1a2e;
+      border-bottom: 2px solid #4361ee;
+      padding-bottom: 6px;
+    }
+
+    table.diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      font-size: 0.82rem;
+    }
+
+    table.diff-table th {
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    table.diff-table th:nth-child(1) { background: #1a1a2e; color: #fff; }
+    table.diff-table th:nth-child(2) { background: #4361ee; color: #fff; }
+    table.diff-table th:nth-child(3) { background: #7209b7; color: #fff; }
+    table.diff-table th:nth-child(4) { background: #0077b6; color: #fff; }
+
+    table.diff-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    table.diff-table tr:last-child td { border-bottom: none; }
+    table.diff-table tr:nth-child(even) td { background: #f9fafb; }
+
+    td strong { color: #1a1a2e; }
+
+    .toggle-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    .chevron { float: right; transition: transform 0.2s; display: inline-block; }
+    .chevron.open { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+
+<h1>BMSCE – Course Comparison Across 3 Degree Programs</h1>
+<p class="subtitle">B.M.S. College of Engineering, Bengaluru &nbsp;|&nbsp; 2022 Batch Onwards &nbsp;|&nbsp; Semesters III – VIII</p>
+
+<!-- Degree Header Cards -->
+<div class="degree-header">
+  <div class="corner"></div>
+  <div class="deg-card col-aiml">
+    <h2>BE – AI &amp; ML</h2>
+    <p>Dept. of Machine Learning<br>Standard Scheme · 136 pp syllabus</p>
+  </div>
+  <div class="deg-card col-ai160">
+    <h2>BE – AI &amp; ML</h2>
+    <p>Dept. of Machine Learning<br>160 Credits Scheme · 96 pp syllabus</p>
+  </div>
+  <div class="deg-card col-ds">
+    <h2>BE – CSE (Data Science)</h2>
+    <p>Dept. of CS&amp;E (Data Science)<br>2022–26 Syllabus · 159 pp</p>
+  </div>
+</div>
+
+<p class="toggle-hint">▼ Click any semester row to expand / collapse the course list</p>
+
+<!-- ══════════════ SEMESTER III ══════════════ -->
+<div class="sem-block">
+  <div class="sem-header" onclick="toggle('s3')">
+    <div class="sem-label">Sem III</div>
+    <div class="sem-summary col-aiml"><span class="course-count">7</span> courses</div>
+    <div class="sem-summary col-ai160"><span class="course-count">7</span> courses</div>
+    <div class="sem-summary col-ds"><span class="course-count">9</span> courses</div>
+  </div>
+  <div class="sem-detail" id="s3">
+    <div class="spacer"></div>
+    <div class="course-list col-aiml"><ul>
+      <li><span class="tag tag-bs">BS</span>Mathematical Foundations for Machine Learning</li>
+      <li><span class="tag tag-es">ES</span>Computer Organization and Architecture</li>
+      <li><span class="tag tag-pc">PC</span>Data Structures</li>
+      <li><span class="tag tag-pc">PC</span>Probability &amp; Statistics for Machine Learning</li>
+      <li><span class="tag tag-pc">PC</span>Object Oriented Programming</li>
+      <li><span class="tag tag-pc">PC</span>Database Management Systems</li>
+      <li><span class="tag tag-ae">AE</span>Theoretical Foundations of Computations</li>
+    </ul></div>
+    <div class="course-list col-ai160"><ul>
+      <li><span class="tag tag-bs">BS</span>Mathematical Foundations for Machine Learning</li>
+      <li><span class="tag tag-es">ES</span>Computer Organization and Architecture</li>
+      <li><span class="tag tag-pc">PC</span>Data Structures</li>
+      <li><span class="tag tag-pc">PC</span>Probability &amp; Statistics for Machine Learning</li>
+      <li><span class="tag tag-pc">PC</span>Object Oriented Programming</li>
+      <li><span class="tag tag-pc">PC</span>Database Management Systems</li>
+      <li><span class="tag tag-ae">AE</span>Theoretical Foundations of Computations</li>
+    </ul></div>
+    <div class="course-list col-ds"><ul>
+      <li><span class="tag tag-bs">BS</span>Statistics and Discrete Mathematics</li>
+      <li><span class="tag tag-es">ES</span>Computer Organization &amp; Architecture</li>
+      <li><span class="tag tag-pc">PC</span>Data Structures</li>
+      <li><span class="tag tag-pc">PC</span>Database Management Systems</li>
+      <li><span class="tag tag-pc">PC</span>Object Oriented Programming with Java</li>
+      <li><span class="tag tag-pc">PC</span>Foundations of Data Science <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>Full Stack Web Development <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>Data Analytics with Excel <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>Version Controller with GIT <em>(unique)</em></li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══════════════ SEMESTER IV ══════════════ -->
+<div class="sem-block">
+  <div class="sem-header" onclick="toggle('s4')">
+    <div class="sem-label">Sem IV</div>
+    <div class="sem-summary col-aiml"><span class="course-count">8</span> courses</div>
+    <div class="sem-summary col-ai160"><span class="course-count">8</span> courses</div>
+    <div class="sem-summary col-ds"><span class="course-count">10</span> courses</div>
+  </div>
+  <div class="sem-detail" id="s4">
+    <div class="spacer"></div>
+    <div class="course-list col-aiml"><ul>
+      <li><span class="tag tag-bs">BS</span>Mathematical Foundation for Machine Learning-2</li>
+      <li><span class="tag tag-es">ES</span>Operating Systems</li>
+      <li><span class="tag tag-pc">PC</span>Design and Analysis of Algorithms</li>
+      <li><span class="tag tag-pc">PC</span>Introduction to Artificial Intelligence</li>
+      <li><span class="tag tag-pc">PC</span>Introduction to Machine Learning</li>
+      <li><span class="tag tag-pc">PC</span>Inferential Statistics</li>
+      <li><span class="tag tag-pc">PC</span>Algorithm Analysis Laboratory</li>
+      <li><span class="tag tag-ae">AE</span>Java Programming</li>
+    </ul></div>
+    <div class="course-list col-ai160"><ul>
+      <li><span class="tag tag-bs">BS</span>Mathematical Foundation for Machine Learning-2</li>
+      <li><span class="tag tag-es">ES</span>Operating Systems</li>
+      <li><span class="tag tag-pc">PC</span>Design and Analysis of Algorithms</li>
+      <li><span class="tag tag-pc">PC</span>Introduction to Artificial Intelligence</li>
+      <li><span class="tag tag-pc">PC</span>Introduction to Machine Learning</li>
+      <li><span class="tag tag-pc">PC</span>Inferential Statistics</li>
+      <li><span class="tag tag-pc">PC</span>Algorithm Analysis Laboratory</li>
+      <li><span class="tag tag-ae">AE</span>Java Programming</li>
+    </ul></div>
+    <div class="course-list col-ds"><ul>
+      <li><span class="tag tag-bs">BS</span>Linear Algebra and Optimization <em>(unique)</em></li>
+      <li><span class="tag tag-es">ES</span>Theory of Computation <em>(unique)</em></li>
+      <li><span class="tag tag-pc">PC</span>Operating Systems</li>
+      <li><span class="tag tag-pc">PC</span>Computer Networks <em>(earlier than AI&amp;ML)</em></li>
+      <li><span class="tag tag-pc">PC</span>Machine Learning <em>(earlier than AI&amp;ML)</em></li>
+      <li><span class="tag tag-pc">PC</span>Design and Analysis of Algorithms</li>
+      <li><span class="tag tag-ae">AE</span>Data Visualization using Tools <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>Competitive Programming <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>LaTeX and Canva Essentials <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>Universal Human Values <em>(unique)</em></li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══════════════ SEMESTER V ══════════════ -->
+<div class="sem-block">
+  <div class="sem-header" onclick="toggle('s5')">
+    <div class="sem-label">Sem V</div>
+    <div class="sem-summary col-aiml"><span class="course-count">9</span> courses</div>
+    <div class="sem-summary col-ai160"><span class="course-count">9</span> courses</div>
+    <div class="sem-summary col-ds"><span class="course-count">10</span> courses</div>
+  </div>
+  <div class="sem-detail" id="s5">
+    <div class="spacer"></div>
+    <div class="course-list col-aiml"><ul>
+      <li><span class="tag tag-pc">PC</span>Deep Learning</li>
+      <li><span class="tag tag-pc">PC</span>Computer Networks</li>
+      <li><span class="tag tag-pc">PC</span>Statistical Modeling</li>
+      <li><span class="tag tag-pc">PC</span>Data Analysis and Visualization</li>
+      <li><span class="tag tag-pc">PC</span>Nature Inspired Computing</li>
+      <li><span class="tag tag-hs">HS</span>Environmental Studies</li>
+      <li><span class="tag tag-pe">PE</span>Digital Image Processing / Knowledge Discovery / IoT (choose one)</li>
+      <li><span class="tag tag-pw">PW</span>Mini Project Work</li>
+      <li><span class="tag tag-ae">AE</span>Research Methodology</li>
+    </ul></div>
+    <div class="course-list col-ai160"><ul>
+      <li><span class="tag tag-pc">PC</span>Deep Learning</li>
+      <li><span class="tag tag-pc">PC</span>Computer Networks</li>
+      <li><span class="tag tag-pc">PC</span>Statistical Modeling</li>
+      <li><span class="tag tag-pc">PC</span>Data Analysis and Visualization</li>
+      <li><span class="tag tag-pc">PC</span>Nature Inspired Computing</li>
+      <li><span class="tag tag-hs">HS</span>Environmental Studies</li>
+      <li><span class="tag tag-pe">PE</span>Digital Image Processing / Knowledge Discovery / IoT (choose one)</li>
+      <li><span class="tag tag-pw">PW</span>Mini Project Work</li>
+      <li><span class="tag tag-ae">AE</span>Research Methodology</li>
+    </ul></div>
+    <div class="course-list col-ds"><ul>
+      <li><span class="tag tag-pc">PC</span>Time Series Analysis <em>(unique to Sem V)</em></li>
+      <li><span class="tag tag-pc">PC</span>Big Data Analytics <em>(unique to Sem V)</em></li>
+      <li><span class="tag tag-pc">PC</span>Deep Learning</li>
+      <li><span class="tag tag-pc">PC</span>Programming with R <em>(unique)</em></li>
+      <li><span class="tag tag-hs">HS</span>Environmental Studies</li>
+      <li><span class="tag tag-ae">AE</span>Research Methodologies &amp; IPR</li>
+      <li><span class="tag tag-pe">PE</span>IoT / Cryptography &amp; Network Security / Responsible &amp; Explainable AI / Product Mgmt (choose one)</li>
+      <li><span class="tag tag-pw">PW</span>Mini Project – Mobile Application Development <em>(unique)</em></li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══════════════ SEMESTER VI ══════════════ -->
+<div class="sem-block">
+  <div class="sem-header" onclick="toggle('s6')">
+    <div class="sem-label">Sem VI</div>
+    <div class="sem-summary col-aiml"><span class="course-count">9</span> courses</div>
+    <div class="sem-summary col-ai160"><span class="course-count">9</span> courses</div>
+    <div class="sem-summary col-ds"><span class="course-count">13</span> courses</div>
+  </div>
+  <div class="sem-detail" id="s6">
+    <div class="spacer"></div>
+    <div class="course-list col-aiml"><ul>
+      <li><span class="tag tag-pc">PC</span>Software Engineering &amp; Project Management</li>
+      <li><span class="tag tag-pc">PC</span>Parallel Architectures and Programming</li>
+      <li><span class="tag tag-pc">PC</span>Autoencoders and Generative AI</li>
+      <li><span class="tag tag-pc">PC</span>Reinforcement Learning</li>
+      <li><span class="tag tag-pc">PC</span>Soft Computing Lab</li>
+      <li><span class="tag tag-pe">PE</span>Computer Vision / Big Data Analytics / Robotic Process Automation (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Intro to AI / Intro to ML / Intro to Neural Networks (open elective)</li>
+      <li><span class="tag tag-pw">PW</span>Project Work – 1</li>
+      <li><span class="tag tag-ae">AE</span>MLOps</li>
+    </ul></div>
+    <div class="course-list col-ai160"><ul>
+      <li><span class="tag tag-pc">PC</span>Software Engineering &amp; Project Management</li>
+      <li><span class="tag tag-pc">PC</span>Parallel Architectures and Programming</li>
+      <li><span class="tag tag-pc">PC</span>Autoencoders and Generative AI</li>
+      <li><span class="tag tag-pc">PC</span>Reinforcement Learning</li>
+      <li><span class="tag tag-pc">PC</span>Soft Computing Lab</li>
+      <li><span class="tag tag-pe">PE</span>Computer Vision / Big Data Analytics / Robotic Process Automation (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Intro to AI / Intro to ML / Intro to Neural Networks (open elective)</li>
+      <li><span class="tag tag-pw">PW</span>Project Work – 1</li>
+      <li><span class="tag tag-ae">AE</span>Machine Learning Operations (MLOps)</li>
+    </ul></div>
+    <div class="course-list col-ds"><ul>
+      <li><span class="tag tag-pc">PC</span>Cloud Computing <em>(unique)</em></li>
+      <li><span class="tag tag-pc">PC</span>Next Gen Databases <em>(unique)</em></li>
+      <li><span class="tag tag-pc">PC</span>Natural Language Processing &amp; Generative AI <em>(unique)</em></li>
+      <li><span class="tag tag-pc">PC</span>Software Engineering &amp; Agile Methodologies</li>
+      <li><span class="tag tag-pe">PE</span>Optimization Techniques for Data Science / Computer Vision / Design Patterns / Advanced Data Structures &amp; Algorithms (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Database Management Systems (open elective)</li>
+      <li><span class="tag tag-pw">PW</span>Project Work – Phase I</li>
+      <li><span class="tag tag-ae">AE</span>Sustainable and Low-Resource AI <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>Software Testing <em>(unique)</em></li>
+      <li><span class="tag tag-ae">AE</span>DevOps <em>(unique)</em></li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══════════════ SEMESTER VII ══════════════ -->
+<div class="sem-block">
+  <div class="sem-header" onclick="toggle('s7')">
+    <div class="sem-label">Sem VII</div>
+    <div class="sem-summary col-aiml"><span class="course-count">6</span> courses</div>
+    <div class="sem-summary col-ai160"><span class="course-count">6</span> courses</div>
+    <div class="sem-summary col-ds"><span class="course-count">6</span> courses</div>
+  </div>
+  <div class="sem-detail" id="s7">
+    <div class="spacer"></div>
+    <div class="course-list col-aiml"><ul>
+      <li><span class="tag tag-pc">PC</span>Time Series Analysis</li>
+      <li><span class="tag tag-pc">PC</span>Natural Language Processing for LLM</li>
+      <li><span class="tag tag-pe">PE</span>Video Analytics using OpenCV / Social Network Analysis / Cyber Physical Systems (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Intro to AI / Intro to ML / Intro to Neural Networks (open elective)</li>
+      <li><span class="tag tag-pw">PW</span>Project Work – 2</li>
+      <li><span class="tag tag-hs">HS</span>Indian Knowledge Systems</li>
+    </ul></div>
+    <div class="course-list col-ai160"><ul>
+      <li><span class="tag tag-pc">PC</span>Time Series Analysis</li>
+      <li><span class="tag tag-pc">PC</span>Natural Language Processing for LLM</li>
+      <li><span class="tag tag-pe">PE</span>Video Analytics using OpenCV / Social Network Analysis / Cyber Physical Systems (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Intro to AI / Intro to ML / Intro to Neural Networks (open elective)</li>
+      <li><span class="tag tag-pw">PW</span>Project Work – 2</li>
+    </ul></div>
+    <div class="course-list col-ds"><ul>
+      <li><span class="tag tag-pc">PC</span>Entrepreneurship &amp; Project Management <em>(unique)</em></li>
+      <li><span class="tag tag-pc">PC</span>Cyber Security</li>
+      <li><span class="tag tag-bs">BS</span>Bio-inspired Algorithms <em>(unique)</em></li>
+      <li><span class="tag tag-pe">PE</span>Applied Accelerated AI / HCI Design / Ethical Hacking / Industry 4.0 &amp; IoT / LLMs / Reinforcement Learning / Social Networks (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Practical Data Analysis and Visualization</li>
+      <li><span class="tag tag-pw">PW</span>Project Work – Phase II</li>
+      <li><span class="tag tag-hs">HS</span>Indian Knowledge Systems</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- ══════════════ SEMESTER VIII ══════════════ -->
+<div class="sem-block">
+  <div class="sem-header" onclick="toggle('s8')">
+    <div class="sem-label">Sem VIII</div>
+    <div class="sem-summary col-aiml"><span class="course-count">3</span> courses</div>
+    <div class="sem-summary col-ai160"><span class="course-count">3</span> courses</div>
+    <div class="sem-summary col-ds"><span class="course-count">3</span> courses</div>
+  </div>
+  <div class="sem-detail" id="s8">
+    <div class="spacer"></div>
+    <div class="course-list col-aiml"><ul>
+      <li><span class="tag tag-pe">PE</span>Financial Mathematics / Financial Management / Entrepreneurship &amp; Management (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Intro to AI / Intro to ML / Intro to Neural Networks (open elective)</li>
+      <li><span class="tag tag-int">INT</span>Internship (16–20 weeks)</li>
+    </ul></div>
+    <div class="course-list col-ai160"><ul>
+      <li><span class="tag tag-pe">PE</span>Financial Mathematics / Financial Management / Entrepreneurship &amp; Management (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Intro to AI / Intro to ML / Intro to Neural Networks (open elective)</li>
+      <li><span class="tag tag-int">INT</span>Internship (16–20 weeks)</li>
+    </ul></div>
+    <div class="course-list col-ds"><ul>
+      <li><span class="tag tag-pe">PE</span>Blockchain Technology / Quantum ML / MLOps / Robotic Process Automation (choose one)</li>
+      <li><span class="tag tag-oe">OE</span>Data-Driven Decision Making &amp; Business Intelligence</li>
+      <li><span class="tag tag-int">INT</span>Internship (16–20 weeks)</li>
+    </ul></div>
+  </div>
+</div>
+
+
+<!-- ══════════════ KEY DIFFERENCES TABLE ══════════════ -->
+<div class="diff-section">
+  <h2>Key Differences at a Glance</h2>
+  <table class="diff-table">
+    <thead>
+      <tr>
+        <th>Aspect</th>
+        <th>AI &amp; ML (Standard)</th>
+        <th>AI &amp; ML (160 Cr.)</th>
+        <th>CSE (Data Science)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Department</strong></td>
+        <td>Machine Learning</td>
+        <td>Machine Learning</td>
+        <td>CS &amp; Engineering (DS)</td>
+      </tr>
+      <tr>
+        <td><strong>Credit Scheme</strong></td>
+        <td>Standard (≈22 credits/sem)</td>
+        <td>160 Total Credits</td>
+        <td>Standard (≈22 credits/sem)</td>
+      </tr>
+      <tr>
+        <td><strong>Semesters Covered</strong></td>
+        <td>III – VIII</td>
+        <td>III – VIII</td>
+        <td>III – VIII</td>
+      </tr>
+      <tr>
+        <td><strong>Math Foundation</strong></td>
+        <td>Maths for ML (Sem III &amp; IV)</td>
+        <td>Maths for ML (Sem III &amp; IV)</td>
+        <td>Statistics &amp; Discrete Maths (III), Linear Algebra &amp; Optimization (IV)</td>
+      </tr>
+      <tr>
+        <td><strong>Core Unique Courses</strong></td>
+        <td>Prob &amp; Stats for ML, Inferential Stats, Nature Inspired Computing, Autoencoders &amp; Generative AI, Reinforcement Learning, NLP for LLM, Soft Computing Lab</td>
+        <td>Same as Standard AI&amp;ML; only credit weights differ</td>
+        <td>Foundations of Data Science, Big Data Analytics, Next Gen Databases, Cloud Computing, NLP &amp; Generative AI, Bio-inspired Algorithms, Programming with R</td>
+      </tr>
+      <tr>
+        <td><strong>CS Fundamentals</strong></td>
+        <td>Theoretical Foundations of Computations</td>
+        <td>Theoretical Foundations of Computations</td>
+        <td>Theory of Computation, Software Engineering &amp; Agile, Competitive Programming</td>
+      </tr>
+      <tr>
+        <td><strong>Practical / Tools</strong></td>
+        <td>Algorithm Analysis Lab, MLOps Lab, Mini Project</td>
+        <td>Algorithm Analysis Lab, MLOps Lab, Mini Project</td>
+        <td>Data Analytics with Excel, GIT, Data Visualization Tools, LaTeX/Canva, Software Testing, DevOps, MLOps (elective)</td>
+      </tr>
+      <tr>
+        <td><strong>Web / App Dev</strong></td>
+        <td>Not included</td>
+        <td>Not included</td>
+        <td>Full Stack Web Dev (Sem III), Mobile App Mini Project (Sem V)</td>
+      </tr>
+      <tr>
+        <td><strong>Industry / Business</strong></td>
+        <td>Financial Maths / Mgmt (Sem VIII elective)</td>
+        <td>Financial Maths / Mgmt (Sem VIII elective)</td>
+        <td>Entrepreneurship &amp; Project Mgmt (Sem VII), Business Intelligence (Sem VIII OE)</td>
+      </tr>
+      <tr>
+        <td><strong>Internship</strong></td>
+        <td>Sem VIII – 16–20 weeks</td>
+        <td>Sem VIII – 16–20 weeks</td>
+        <td>Sem VII/VIII – 16–20 weeks</td>
+      </tr>
+      <tr>
+        <td><strong>Primary Focus</strong></td>
+        <td>AI, ML algorithms, deep learning, statistical modeling, generative AI</td>
+        <td>Same as Standard – AI, ML, deep learning; different credit allocation</td>
+        <td>Data engineering, cloud, databases, full-stack, business analytics, software development</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
